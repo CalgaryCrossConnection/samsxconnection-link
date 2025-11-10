@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMS XConnection App</title>
+  <script>
+    // Detect device type
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android/i.test(userAgent)) {
+      // Redirect Android users
+      window.location.href = "https://play.google.com/store/apps/details?id=com.njbsoft.sams_cross_connection";
+    } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+      // Redirect iOS users
+      window.location.href = "https://apps.apple.com/ca/app/samsxconnection/id1221805769";
+    } else {
+      // Default page (desktop or unknown device)
+      document.addEventListener("DOMContentLoaded", function() {
+        document.body.innerHTML = `
+          <div style="font-family:Arial, sans-serif; text-align:center; padding:40px;">
+            <h2>SAMS XConnection App</h2>
+            <p>Select your platform below:</p>
+            <p>
+              <a href="https://play.google.com/store/apps/details?id=com.njbsoft.sams_cross_connection"
+                 style="display:inline-block; margin:10px; padding:10px 20px; background:#3DDC84; color:white; border-radius:6px; text-decoration:none;">Google Play</a>
+              <a href="https://apps.apple.com/ca/app/samsxconnection/id1221805769"
+                 style="display:inline-block; margin:10px; padding:10px 20px; background:#0070c9; color:white; border-radius:6px; text-decoration:none;">App Store</a>
+            </p>
+          </div>
+        `;
+      });
+    }
+  </script>
+</head>
+<body>
+</body>
+</html>
